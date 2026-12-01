@@ -3,15 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5e3d8">
-  <meta name="description" content="Classics97 to marka odzieżowa. Obserwuj nas na Instagramie.">
   <title>Classics97 | Marka odzieżowa</title>
+  <meta name="description" content="Classics97 to marka odzieżowa. Nowości i kontakt znajdziesz na naszym Instagramie: @classics97.pl.">
+  <meta name="theme-color" content="#e5e3d8">
+  <link rel="canonical" href="https://classics97.pl/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Classics97">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://classics97.pl/">
+  <meta property="og:title" content="Classics97 | Marka odzieżowa">
+  <meta property="og:description" content="Nowości i kontakt znajdziesz na naszym Instagramie: @classics97.pl.">
+  <meta property="og:image" content="https://classics97.pl/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Napis Classics97 obok zdjęcia granatowej tkaniny ripstop">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Classics97",
+    "url": "https://classics97.pl/",
+    "logo": "https://classics97.pl/icon-512.png",
+    "sameAs": ["https://www.instagram.com/classics97.pl/"]
+  }
+  </script>
 </head>
 <body>
   <header class="masthead">
-    <span class="wordmark">Classics97</span>
-    <a class="profile" href="https://www.instagram.com/classics97.pl/">@classics97.pl</a>
+    <a class="wordmark" href="/">Classics97</a>
+    <nav class="nav" aria-label="Główna">
+      <a href="#kontakt">Kontakt</a>
+      <a href="https://www.instagram.com/classics97.pl/" rel="me">@classics97.pl</a>
+    </nav>
   </header>
 
   <main>
@@ -19,12 +49,63 @@
       <div class="cover-copy">
         <h1 id="brand-title">Classics<span>97</span></h1>
         <div class="intro">
-          <p>Marka odzieżowa</p>
-          <a class="button" href="https://www.instagram.com/classics97.pl/">Zobacz na Instagramie</a>
+          <p class="lead">Marka odzieżowa</p>
+          <p>Wszystkie nowości pokazujemy na&nbsp;Instagramie.</p>
+          <a class="button" href="https://www.instagram.com/classics97.pl/">Zobacz na Instagramie <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <img class="fabric" src="tkanina.webp" alt="" width="1024" height="1536" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 46rem)" srcset="tkanina-mobile.webp" width="1024" height="819">
+        <img class="fabric" src="tkanina.webp" srcset="tkanina-640.webp 640w, tkanina.webp 1024w" sizes="(max-width: 46rem) 100vw, 43vw" alt="" width="1024" height="1536" fetchpriority="high">
+      </picture>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-half">
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+        </div>
+        <div class="ticker-half">
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+          <span>Classics97</span><span>Marka odzieżowa</span><span>@classics97.pl</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <h2 id="contact-title">Napisz<br>do nas</h2>
+      <div class="contact-body">
+        <p>Masz pytanie? Wyślij nam wiadomość na&nbsp;Instagramie.</p>
+        <ul class="contact-links">
+          <li>
+            <a href="https://ig.me/m/classics97.pl">
+              <span class="label">Wiadomość</span>
+              <span class="value">Napisz na Instagramie</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/classics97.pl/" rel="me">
+              <span class="label">Profil</span>
+              <span class="value">@classics97.pl</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <span>© Classics97</span>
+    <a href="https://www.instagram.com/classics97.pl/">Instagram</a>
+  </footer>
 </body>
 </html>

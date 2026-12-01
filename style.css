@@ -1,52 +1,93 @@
 :root {
   color-scheme: light;
-  color: #141831;
-  background: #e5e3d8;
-  font: 100% system-ui, sans-serif;
   --ink: #141831;
   --paper: #e5e3d8;
+  --blue: #303e9b;
+  --lime: #d7ed56;
+  --muted: #565a6e;
+  --display: "Arial Black", "Arial Bold", Arial, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --max: 94rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: 100% system-ui, sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding-inline: var(--gutter);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 0.25rem;
+}
+
+p {
+  margin: 0;
 }
 
 .masthead,
-main {
-  width: min(100%, 94rem);
+.cover,
+.contact,
+.footer {
+  width: min(100%, var(--max));
   margin-inline: auto;
 }
 
+/* Masthead */
+
 .masthead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   padding-block: 1.15rem;
   border-bottom: 1px solid var(--ink);
 }
 
 .wordmark {
-  font: 900 1.1rem "Arial Black", Arial, sans-serif;
+  font: 900 1.1rem var(--display);
   letter-spacing: -0.07em;
+  text-decoration: none;
 }
 
-.profile {
-  color: var(--ink);
-  text-underline-offset: 0.25em;
+.nav {
+  display: flex;
+  gap: 1.25rem;
 }
+
+/* Cover */
 
 .cover {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   min-height: min(46rem, 82svh);
-  border-bottom: 1px solid var(--ink);
+}
+
+.cover picture {
+  display: block;
+  min-height: 0;
 }
 
 .cover-copy {
@@ -58,39 +99,52 @@ main {
 
 h1 {
   margin: 0;
-  font: 900 clamp(3.75rem, 9.5vw, 11rem) / 0.83 "Arial Black", Arial, sans-serif;
-  letter-spacing: -0.10em;
+  font: 900 clamp(3.75rem, 9.5vw, 11rem) / 0.83 var(--display);
+  letter-spacing: -0.1em;
 }
 
 h1 span {
   display: block;
-  color: #303e9b;
+  color: var(--blue);
   font-size: 1.04em;
 }
 
 .intro {
   display: grid;
   justify-items: start;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
-p {
-  margin: 0;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+.intro p {
+  max-width: 28rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--muted);
+}
+
+.intro .lead {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
   font-weight: 600;
+  color: var(--ink);
 }
 
 .button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  gap: 0.6rem;
   min-height: 3rem;
+  margin-top: 0.75rem;
   padding: 0.75rem 1.1rem;
-  background: #d7ed56;
+  background: var(--lime);
   color: var(--ink);
   border: 1px solid var(--ink);
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button span {
+  transition: transform 0.15s;
 }
 
 .button:hover {
@@ -98,25 +152,173 @@ p {
   color: var(--paper);
 }
 
-a:focus-visible {
-  outline: 2px solid #303e9b;
-  outline-offset: 0.25rem;
+.button:hover span {
+  transform: translateX(0.2rem);
 }
 
 .fabric {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 0;
   max-height: 46rem;
   object-fit: cover;
   object-position: center 45%;
   background: #1d255e;
 }
 
+/* Ticker */
+
+.ticker {
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font: 900 clamp(0.95rem, 1.5vw, 1.2rem) var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 60s linear infinite;
+}
+
+.ticker-half {
+  display: flex;
+}
+
+.ticker span {
+  display: flex;
+  align-items: center;
+  padding-block: 0.95rem;
+}
+
+.ticker span::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline: 1.4em;
+  background: var(--lime);
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Contact */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 2.5rem 1rem;
+  align-items: end;
+  padding-block: clamp(3.5rem, 9vw, 8rem);
+  border-bottom: 1px solid var(--ink);
+}
+
+h2 {
+  margin: 0;
+  font: 900 clamp(2.75rem, 6.5vw, 7rem) / 0.86 var(--display);
+  letter-spacing: -0.08em;
+}
+
+.contact-body {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.contact-body p {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+}
+
+.contact-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.contact-links a {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.contact-links a:hover {
+  background: var(--lime);
+}
+
+.contact-links .label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-links .value {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact-links .arrow {
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.contact-links a:hover .arrow {
+  transform: translateX(0.25rem);
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1.5rem 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 404 */
+
+.notfound {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  width: min(100%, var(--max));
+  min-height: min(40rem, 70svh);
+  margin-inline: auto;
+  padding-block: 4rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.notfound p {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+}
+
 @media (max-width: 46rem) {
-  .cover {
+  .cover,
+  .contact {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover {
     min-height: 0;
   }
 
@@ -132,5 +334,31 @@ a:focus-visible {
     height: auto;
     max-height: none;
     aspect-ratio: 5 / 4;
+  }
+
+  .contact-links a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+  }
+
+  .contact-links .label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .button,
+  .button span,
+  .contact-links a,
+  .contact-links .arrow {
+    transition: none;
   }
 }

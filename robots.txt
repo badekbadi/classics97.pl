@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://classics97.pl/sitemap.xml
