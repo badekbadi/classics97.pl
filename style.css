@@ -1,16 +1,29 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --ink: #141831;
   --paper: #e5e3d8;
   --blue: #303e9b;
   --lime: #d7ed56;
   --muted: #565a6e;
+  --on-lime: #141831;
+  --on-lime-muted: #565a6e;
+  --ticker-dot: var(--lime);
   --display: "Arial Black", "Arial Bold", Arial, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
   --max: 94rem;
   color: var(--ink);
   background: var(--paper);
   font: 100% system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e5e3d8;
+    --paper: #0f1226;
+    --blue: #8a98f5;
+    --muted: #a4a7ba;
+    --ticker-dot: #303e9b;
+  }
 }
 
 * {
@@ -29,7 +42,7 @@ body {
 
 ::selection {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-lime);
 }
 
 a {
@@ -136,7 +149,7 @@ h1 span {
   margin-top: 0.75rem;
   padding: 0.75rem 1.1rem;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-lime);
   border: 1px solid var(--ink);
   font-weight: 700;
   text-decoration: none;
@@ -200,7 +213,7 @@ h1 span {
   width: 0.5em;
   height: 0.5em;
   margin-inline: 1.4em;
-  background: var(--lime);
+  background: var(--ticker-dot);
 }
 
 @keyframes ticker {
@@ -256,6 +269,11 @@ h2 {
 
 .contact-links a:hover {
   background: var(--lime);
+  color: var(--on-lime);
+}
+
+.contact-links a:hover .label {
+  color: var(--on-lime-muted);
 }
 
 .contact-links .label {
