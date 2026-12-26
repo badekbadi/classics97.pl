@@ -778,8 +778,8 @@ h3 {
 
 @media (max-width: 30rem) {
   .nav {
-    gap: 0 0.7rem;
-    font-size: 0.95rem;
+    gap: 0 0.6rem;
+    font-size: 0.9rem;
     letter-spacing: -0.01em;
   }
 
