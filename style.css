@@ -638,6 +638,10 @@ h3 {
   margin-top: 1rem;
 }
 
+.page-section .actions {
+  margin-top: 1.5rem;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
