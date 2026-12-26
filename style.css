@@ -658,6 +658,97 @@ h3 {
   font-weight: 600;
 }
 
+/* Kolekcje */
+
+.tee-dark { fill: #211819; stroke: #54423f; stroke-width: 3; }
+.tee-dark-line { fill: none; stroke: #54423f; stroke-width: 3; }
+.key-white { fill: var(--white); }
+.print-small { font-size: 24px; }
+
+.print-big,
+.print-word {
+  font: 236px var(--display);
+  fill: var(--kraft);
+}
+
+.print-word {
+  font-size: 74px;
+  fill: var(--coral);
+}
+
+.print-under {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.trio svg { scale: 1.12; }
+.trio svg:nth-child(1) { rotate: -8deg; }
+.trio svg:nth-child(2) { z-index: 1; }
+.trio svg:nth-child(3) { rotate: 8deg; }
+
+.page-art-mid {
+  max-width: 24rem;
+}
+
+.collection h2 {
+  font-size: clamp(2.6rem, 7vw, 5.75rem);
+  line-height: 0.98;
+}
+
+.collection .lead,
+.collection .actions {
+  margin-top: 1.25rem;
+}
+
+.products,
+.photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.products article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.products h3 {
+  margin-top: 0.5rem;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  color: var(--on-strip);
+  text-align: center;
+}
+
+.t1 { background: #f4edea; }
+.t2 { background: #ead9c4; }
+.t3 { background: #f9d5d6; }
+.t4 { background: #e3d6d3; }
+
 @media (max-width: 52rem) {
   .page-grid,
   .hero-copy,
@@ -671,6 +762,7 @@ h3 {
     gap: 1.25rem;
   }
 
+  .products,
   .steps ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -685,6 +777,12 @@ h3 {
 }
 
 @media (max-width: 30rem) {
+  .nav {
+    gap: 0 0.7rem;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+  }
+
   .steps ol {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
