@@ -548,7 +548,118 @@ a {
   font: 400 clamp(3rem, 11vw, 8rem) / 0.95 var(--display);
 }
 
+/* Podstrony */
+
+.nav {
+  flex-wrap: wrap;
+}
+
+.nav [aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.choice a {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0;
+  font: 400 1.6rem/1.15 var(--display);
+}
+
+.page-hero {
+  margin-top: var(--edge);
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(4rem, 7vw, 6rem);
+}
+
+.page-hero h1 {
+  margin: 0;
+  font: 400 clamp(2.8rem, 6.6vw, 5.6rem) / 0.98 var(--display);
+  text-wrap: balance;
+}
+
+.page-hero .lead,
+.page-hero .actions,
+.idea .actions {
+  margin-top: 1.5rem;
+}
+
+/* Na kolorowym pasie przycisk zostaje ciemny także w ciemnym motywie. */
+.mauve .button,
+.kraft .button,
+.coral .button {
+  background: var(--on-strip);
+  color: var(--white);
+}
+
+.mauve .button:hover,
+.kraft .button:hover,
+.coral .button:hover {
+  background: var(--white);
+  color: var(--on-strip);
+}
+
+.page-art {
+  display: block;
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.page-art-tee {
+  max-width: 28rem;
+  rotate: 4deg;
+}
+
+.fleece { fill: var(--mauve); stroke: var(--on-strip); stroke-width: 3; }
+.fleece-line { fill: none; stroke: var(--on-strip); stroke-width: 3; }
+.logo-dark { fill: var(--on-strip); }
+
+.page-section .wrap {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(5rem, 9vw, 8rem);
+}
+
+.page-section h2 + p {
+  margin-top: 1.5rem;
+}
+
+.page-section p + p {
+  margin-top: 1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 3.5rem;
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.cards p {
+  margin-top: 0.5rem;
+}
+
+.tag ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
 @media (max-width: 52rem) {
+  .page-grid,
   .hero-copy,
   .offer-grid,
   .quality-grid,
